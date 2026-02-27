@@ -46,7 +46,7 @@ export async function getTimeline(
   const notes = entries.map(mapBackendEntry)
 
   const fromDate = from ? new Date(from) : new Date(0)
-  const toDate = to ? new Date(to) : new Date()
+  const toDate = to ? new Date(to + 'T23:59:59.999Z') : new Date()
 
   const points = notes
     .filter((n) => {
