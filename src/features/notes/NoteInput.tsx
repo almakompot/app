@@ -4,7 +4,7 @@ import { useNotesStore } from '../../stores/useNotesStore'
 
 export function NoteInput() {
   const [text, setText] = useState('')
-  const [mode, setMode] = useState<'text' | 'voice'>('text')
+  const [mode, setMode] = useState<'text' | 'voice'>('voice')
   const [submitted, setSubmitted] = useState(false)
   const { createNote, creating } = useNotesStore()
   const {
@@ -48,16 +48,6 @@ export function NoteInput() {
       {/* Mode toggle */}
       <div className="flex gap-1 mb-3 bg-gray-100 rounded-lg p-1">
         <button
-          onClick={() => setMode('text')}
-          className={`flex-1 py-1.5 text-sm rounded-md transition-colors ${
-            mode === 'text'
-              ? 'bg-white shadow-sm font-medium'
-              : 'text-[var(--color-text-secondary)]'
-          }`}
-        >
-          Text
-        </button>
-        <button
           onClick={() => setMode('voice')}
           className={`flex-1 py-1.5 text-sm rounded-md transition-colors ${
             mode === 'voice'
@@ -66,6 +56,16 @@ export function NoteInput() {
           }`}
         >
           Voice
+        </button>
+        <button
+          onClick={() => setMode('text')}
+          className={`flex-1 py-1.5 text-sm rounded-md transition-colors ${
+            mode === 'text'
+              ? 'bg-white shadow-sm font-medium'
+              : 'text-[var(--color-text-secondary)]'
+          }`}
+        >
+          Text
         </button>
       </div>
 
