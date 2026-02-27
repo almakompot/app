@@ -73,6 +73,64 @@ export const handlers = [
     ])
   }),
 
+  // ──── Doctor endpoints ────
+
+  http.get('/api/Doctor/patients', async () => {
+    return HttpResponse.json([
+      { id: 'patient_123', name: 'Alex Johnson', lastActivity: new Date(Date.now() - 2 * 3600000).toISOString() },
+      { id: 'patient_456', name: 'Maria Garcia', lastActivity: new Date(Date.now() - 24 * 3600000).toISOString() },
+      { id: 'patient_789', name: 'Sam Williams', lastActivity: new Date(Date.now() - 72 * 3600000).toISOString() },
+    ])
+  }),
+
+  http.get('/api/Doctor/patient/:patientId/history', async () => {
+    return HttpResponse.json({
+      diaryLogs: entries,
+      doctorNotes: [
+        {
+          id: 'dn1',
+          patientId: 'patient_123',
+          doctorId: 'doctor_999',
+          rawText: 'Patient reports recurring headaches and fatigue over the past week.',
+          soapSubjective: 'Patient reports recurring headaches and general fatigue over the past 5 days. Sleep quality has been poor. No nausea or visual disturbances.',
+          soapObjective: 'Vitals stable. BP 120/80, HR 72. No neurological deficits observed.',
+          soapAssessment: 'Tension-type headache, likely stress-related with sleep disturbance as contributing factor.',
+          soapPlan: '1. Recommend improved sleep hygiene\n2. OTC ibuprofen for acute episodes\n3. Follow up in 2 weeks if symptoms persist\n4. Consider referral to neurology if no improvement',
+          patientFriendlyExplanation: 'Your headaches seem to be caused by stress and poor sleep. Try to maintain a regular sleep schedule and take ibuprofen when needed. We\'ll check in again in two weeks.',
+          createdAt: new Date(Date.now() - 48 * 3600000).toISOString(),
+        },
+      ],
+    })
+  }),
+
+  http.post('/api/Doctor/note', async ({ request }) => {
+    await delay(1500)
+
+    let text = ''
+    const contentType = request.headers.get('content-type') || ''
+
+    if (contentType.includes('multipart')) {
+      const formData = await request.formData()
+      text = (formData.get('RawText') as string) || 'Voice dictation transcription of clinical notes.'
+    } else {
+      const body = (await request.json()) as { RawText?: string }
+      text = body.RawText || ''
+    }
+
+    return HttpResponse.json({
+      id: `dn_${Date.now()}`,
+      patientId: 'patient_123',
+      doctorId: 'doctor_999',
+      rawText: text,
+      soapSubjective: `Patient reports: ${text.slice(0, 120)}`,
+      soapObjective: 'Vitals within normal limits. No acute distress noted.',
+      soapAssessment: 'Condition stable. Monitoring required.',
+      soapPlan: '1. Continue current treatment plan\n2. Schedule follow-up in 1 week\n3. Patient to log symptoms daily',
+      patientFriendlyExplanation: 'Everything looks stable. Please keep tracking your symptoms daily and we\'ll review again next week.',
+      createdAt: new Date().toISOString(),
+    })
+  }),
+
   // User profile (not part of backend contract — kept for local use)
   http.get('/api/user/profile', async () => {
     return HttpResponse.json({
