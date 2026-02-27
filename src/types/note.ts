@@ -2,7 +2,6 @@ export type Category = 'info' | 'injury' | 'illness'
 export type Severity = 'low' | 'medium' | 'high' | 'critical'
 
 export interface Scores {
-  stress: number | null
   mood: number | null
   alertness: number | null
   energy: number | null
@@ -31,7 +30,6 @@ export interface BackendDiaryEntry {
   patientId: string
   rawText: string
   moodScore: number
-  stressLevel: number
   aiPatientFeedback: string
   createdAt: string
 }
@@ -52,7 +50,6 @@ export function mapBackendEntry(entry: BackendDiaryEntry): Note {
       symptoms: [],
       scores: {
         mood: entry.moodScore,
-        stress: entry.stressLevel,
         // TODO: backend doesn't return these yet — derived client-side
         alertness: deriveScore(entry.moodScore),
         energy: deriveScore(entry.moodScore),
