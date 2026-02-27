@@ -24,7 +24,7 @@ export function TopBar() {
         </button>
 
         <h1 className="text-lg font-semibold text-[var(--color-text)]">
-          Health Logger
+          Pulzo
         </h1>
 
         <button

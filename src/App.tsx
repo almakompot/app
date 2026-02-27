@@ -44,13 +44,13 @@ function DeviceGate() {
             <button
               onClick={() =>
                 navigator.clipboard.writeText(
-                  'https://health-logger-murex.vercel.app/',
+                  'https://pulzo-app.vercel.app/',
                 )
               }
               className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors text-sm text-gray-700 select-all"
               title="Click to copy"
             >
-              <span>health-logger-murex.vercel.app</span>
+              <span>pulzo-app.vercel.app</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
