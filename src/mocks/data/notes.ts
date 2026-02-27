@@ -1,84 +1,59 @@
-import type { Note } from '../../types/note'
+import type { BackendDiaryEntry } from '../../types/note'
 
-export const mockNotes: Note[] = [
+export const mockDiaryEntries: BackendDiaryEntry[] = [
   {
-    id: '1',
-    createdAt: new Date(Date.now() - 2 * 3600000).toISOString(),
-    transcript:
+    id: '65f1a001',
+    patientId: 'patient_123',
+    rawText:
       'I woke up with a headache this morning and feel pretty tired. My throat is a bit sore too. I think I might be coming down with something.',
-    inputType: 'voice',
-    analysis: {
-      category: 'illness',
-      severity: 'medium',
-      symptoms: ['headache', 'fatigue', 'sore throat'],
-      scores: { stress: 6, mood: 4, alertness: 3, energy: 3 },
-      summary:
-        'User is experiencing early signs of a possible cold or flu with headache, fatigue, and sore throat. Recommend rest and hydration.',
-      title: 'Early Cold Symptoms',
-    },
+    moodScore: 4,
+    stressLevel: 6,
+    aiPatientFeedback:
+      'It sounds like you may be coming down with something. Make sure to rest, stay hydrated, and monitor your symptoms. If they worsen, consider seeing a doctor.',
+    createdAt: new Date(Date.now() - 2 * 3600000).toISOString(),
   },
   {
-    id: '2',
-    createdAt: new Date(Date.now() - 26 * 3600000).toISOString(),
-    transcript:
+    id: '65f1a002',
+    patientId: 'patient_123',
+    rawText:
       'Had a great workout at the gym today. Feeling energized and in a good mood. No complaints.',
-    inputType: 'text',
-    analysis: {
-      category: 'info',
-      severity: null,
-      symptoms: [],
-      scores: { stress: 2, mood: 9, alertness: 8, energy: 9 },
-      summary:
-        'User is feeling well after exercise. Positive mood and high energy levels reported.',
-      title: 'Post-Workout Check-in',
-    },
+    moodScore: 9,
+    stressLevel: 2,
+    aiPatientFeedback:
+      'Glad to hear you are having a good day! Exercise is a great way to boost your mood and energy levels. Keep it up!',
+    createdAt: new Date(Date.now() - 26 * 3600000).toISOString(),
   },
   {
-    id: '3',
-    createdAt: new Date(Date.now() - 50 * 3600000).toISOString(),
-    transcript:
+    id: '65f1a003',
+    patientId: 'patient_123',
+    rawText:
       'I twisted my ankle while running yesterday. It is swollen and hurts when I put weight on it. I can still walk but it is uncomfortable.',
-    inputType: 'voice',
-    analysis: {
-      category: 'injury',
-      severity: 'medium',
-      symptoms: ['ankle swelling', 'pain on weight bearing', 'limited mobility'],
-      scores: { stress: 5, mood: 5, alertness: 7, energy: 5 },
-      summary:
-        'User reports a twisted ankle with swelling and pain. Likely a mild sprain. RICE protocol recommended. Consult a doctor if pain persists.',
-      title: 'Twisted Ankle — Mild Sprain',
-    },
+    moodScore: 5,
+    stressLevel: 5,
+    aiPatientFeedback:
+      'Sorry to hear about your ankle. Try the RICE method: Rest, Ice, Compression, Elevation. If swelling or pain persists for more than 48 hours, please consult a doctor.',
+    createdAt: new Date(Date.now() - 50 * 3600000).toISOString(),
   },
   {
-    id: '4',
-    createdAt: new Date(Date.now() - 74 * 3600000).toISOString(),
-    transcript:
+    id: '65f1a004',
+    patientId: 'patient_123',
+    rawText:
       'Feeling a bit stressed about work deadlines. Having trouble sleeping the last couple of nights. Otherwise physically fine.',
-    inputType: 'text',
-    analysis: {
-      category: 'info',
-      severity: null,
-      symptoms: ['insomnia', 'work stress'],
-      scores: { stress: 8, mood: 4, alertness: 4, energy: 4 },
-      summary:
-        'User reports elevated stress from work deadlines affecting sleep quality. No physical symptoms. Consider relaxation techniques before bed.',
-      title: 'Work Stress & Sleep Issues',
-    },
+    moodScore: 4,
+    stressLevel: 8,
+    aiPatientFeedback:
+      'Work stress can really affect your sleep quality. Consider trying relaxation techniques before bed, such as deep breathing or a short meditation. If sleep issues persist, it may be worth discussing with your doctor.',
+    createdAt: new Date(Date.now() - 74 * 3600000).toISOString(),
   },
   {
-    id: '5',
-    createdAt: new Date(Date.now() - 120 * 3600000).toISOString(),
-    transcript:
+    id: '65f1a005',
+    patientId: 'patient_123',
+    rawText:
       'Feeling much better today. The cold symptoms have mostly cleared up. Just a slight runny nose remaining.',
-    inputType: 'voice',
-    analysis: {
-      category: 'illness',
-      severity: 'low',
-      symptoms: ['mild runny nose'],
-      scores: { stress: 2, mood: 7, alertness: 7, energy: 7 },
-      summary:
-        'User is recovering well from a previous cold. Only residual mild runny nose remains. Overall positive recovery trajectory.',
-      title: 'Cold Recovery — Almost Clear',
-    },
+    moodScore: 7,
+    stressLevel: 2,
+    aiPatientFeedback:
+      'Great to hear you are recovering well! Keep resting and staying hydrated. The last symptoms should clear up soon.',
+    createdAt: new Date(Date.now() - 120 * 3600000).toISOString(),
   },
 ]

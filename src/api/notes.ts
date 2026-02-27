@@ -1,5 +1,7 @@
 import { apiFetch, apiPost } from './client'
-import type { Note } from '../types/note'
+import type { Note, BackendDiaryEntry } from '../types/note'
+import { mapBackendEntry } from '../types/note'
+import { PATIENT_ID } from '../config'
 
 interface NotesListResponse {
   items: Note[]
@@ -7,28 +9,40 @@ interface NotesListResponse {
 }
 
 export async function getNotes(
-  page = 1,
-  limit = 20,
-  category?: string,
+  _page = 1,
+  _limit = 20,
+  _category?: string,
 ): Promise<NotesListResponse> {
-  const params = new URLSearchParams({ page: String(page), limit: String(limit) })
-  if (category) params.set('category', category)
-  return apiFetch<NotesListResponse>(`/notes?${params}`)
+  const entries = await apiFetch<BackendDiaryEntry[]>(
+    `/Patient/${PATIENT_ID}/diary`,
+  )
+  const items = entries.map(mapBackendEntry)
+  return { items, total: items.length }
 }
 
 export async function getNote(id: string): Promise<Note> {
-  return apiFetch<Note>(`/notes/${id}`)
+  const entries = await apiFetch<BackendDiaryEntry[]>(
+    `/Patient/${PATIENT_ID}/diary`,
+  )
+  const entry = entries.find((e) => e.id === id)
+  if (!entry) throw new Error(`Note ${id} not found`)
+  return mapBackendEntry(entry)
 }
 
 export async function createNote(data: {
   text?: string
   audio?: Blob
 }): Promise<Note> {
+  const formData = new FormData()
   if (data.audio) {
-    const formData = new FormData()
-    formData.append('audio', data.audio, 'recording.webm')
-    if (data.text) formData.append('text', data.text)
-    return apiPost<Note>('/notes', formData)
+    formData.append('AudioFile', data.audio, 'recording.wav')
   }
-  return apiPost<Note>('/notes', { text: data.text })
+  if (data.text) {
+    formData.append('RawText', data.text)
+  }
+  const entry = await apiPost<BackendDiaryEntry>(
+    `/Patient/${PATIENT_ID}/diary`,
+    formData,
+  )
+  return mapBackendEntry(entry)
 }

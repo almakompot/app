@@ -1,5 +1,6 @@
-import { apiFetch, apiPatch } from './client'
+import { apiFetch } from './client'
 import type { Notification } from '../types/user'
+import { PATIENT_ID } from '../config'
 
 interface NotificationsResponse {
   items: Notification[]
@@ -7,12 +8,16 @@ interface NotificationsResponse {
 }
 
 export async function getNotifications(
-  unreadOnly = false,
+  _unreadOnly = false,
 ): Promise<NotificationsResponse> {
-  const params = unreadOnly ? '?unreadOnly=true' : ''
-  return apiFetch<NotificationsResponse>(`/notifications${params}`)
+  const items = await apiFetch<Notification[]>(
+    `/Patient/${PATIENT_ID}/notifications`,
+  )
+  const unreadCount = items.filter((n) => !n.read).length
+  return { items, unreadCount }
 }
 
 export async function markNotificationRead(id: string): Promise<void> {
-  await apiPatch(`/notifications/${id}/read`, {})
+  // Backend doesn't expose a mark-read endpoint yet; handle client-side only
+  void id
 }
