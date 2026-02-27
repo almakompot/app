@@ -33,6 +33,8 @@ export const handlers = [
       patientId: 'patient_123',
       rawText: text,
       moodScore: randomScore(),
+      stressLevel: randomScore(),
+      energyLevel: randomScore(),
       aiPatientFeedback: `Thank you for sharing. Based on your entry, here's some feedback: ${text.slice(0, 80)}...`,
       createdAt: new Date().toISOString(),
     }
