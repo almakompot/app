@@ -1,5 +1,6 @@
 import { apiFetch, apiPost } from './client'
 import type { DoctorPatient, PatientHistory, DoctorNote } from '../types/doctor'
+import { convertBlobToWav } from '../utils/audioConvert'
 
 export async function getPatients(): Promise<DoctorPatient[]> {
   return apiFetch<DoctorPatient[]>('/Doctor/patients')
@@ -21,7 +22,8 @@ export async function submitDoctorNote(data: {
   formData.append('PatientId', data.patientId)
   formData.append('DoctorId', data.doctorId)
   if (data.audio) {
-    formData.append('AudioFile', data.audio, 'recording.wav')
+    const wavBlob = await convertBlobToWav(data.audio)
+    formData.append('AudioFile', wavBlob, 'recording.wav')
   }
   if (data.text) {
     formData.append('RawText', data.text)

@@ -2,6 +2,7 @@ import { apiFetch, apiPost } from './client'
 import type { Note, BackendDiaryEntry } from '../types/note'
 import { mapBackendEntry } from '../types/note'
 import { PATIENT_ID } from '../config'
+import { convertBlobToWav } from '../utils/audioConvert'
 
 interface NotesListResponse {
   items: Note[]
@@ -35,7 +36,8 @@ export async function createNote(data: {
 }): Promise<Note> {
   const formData = new FormData()
   if (data.audio) {
-    formData.append('AudioFile', data.audio, 'recording.wav')
+    const wavBlob = await convertBlobToWav(data.audio)
+    formData.append('AudioFile', wavBlob, 'recording.wav')
   }
   if (data.text) {
     formData.append('RawText', data.text)
