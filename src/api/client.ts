@@ -11,6 +11,22 @@ export class ApiError extends Error {
   }
 }
 
+async function parseJsonResponse<T>(res: Response): Promise<T> {
+  const text = await res.text()
+  if (text.trimStart().startsWith('<')) {
+    throw new Error(
+      `Expected JSON from API but received HTML. The backend at "${BASE_URL}" may be unreachable. Response starts with: ${text.slice(0, 120)}`,
+    )
+  }
+  try {
+    return JSON.parse(text) as T
+  } catch {
+    throw new Error(
+      `Failed to parse API response as JSON. Response starts with: ${text.slice(0, 120)}`,
+    )
+  }
+}
+
 export async function apiFetch<T>(
   path: string,
   init?: RequestInit,
@@ -20,7 +36,7 @@ export async function apiFetch<T>(
     ...init,
   })
   if (!res.ok) throw new ApiError(res.status, await res.text())
-  return res.json()
+  return parseJsonResponse<T>(res)
 }
 
 export async function apiPost<T>(
@@ -34,7 +50,7 @@ export async function apiPost<T>(
     body: isFormData ? body : JSON.stringify(body),
   })
   if (!res.ok) throw new ApiError(res.status, await res.text())
-  return res.json()
+  return parseJsonResponse<T>(res)
 }
 
 export async function apiPatch<T>(
