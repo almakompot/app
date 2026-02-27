@@ -1,16 +1,18 @@
+import { useEffect } from 'react'
+import { useNotificationStore } from '../../stores/useNotificationStore'
 import { formatRelative } from '../../utils/formatDate'
 
 interface Props {
   onClose: () => void
 }
 
-const mockNotifications = [
-  { id: '1', message: 'Your last note was analyzed successfully', createdAt: new Date(Date.now() - 300000).toISOString(), read: false },
-  { id: '2', message: 'Weekly health summary is ready', createdAt: new Date(Date.now() - 3600000).toISOString(), read: false },
-  { id: '3', message: 'Your mood trend is improving!', createdAt: new Date(Date.now() - 86400000).toISOString(), read: true },
-]
-
 export function NotificationPanel({ onClose }: Props) {
+  const { notifications, loading, fetchNotifications, markRead } = useNotificationStore()
+
+  useEffect(() => {
+    fetchNotifications()
+  }, [fetchNotifications])
+
   return (
     <>
       <div
@@ -29,17 +31,35 @@ export function NotificationPanel({ onClose }: Props) {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto">
-          {mockNotifications.map((n) => (
-            <div
-              key={n.id}
-              className={`px-4 py-3 border-b border-[var(--color-border)] ${!n.read ? 'bg-blue-50' : ''}`}
-            >
-              <p className="text-sm text-[var(--color-text)]">{n.message}</p>
-              <p className="text-xs text-[var(--color-text-secondary)] mt-1">
-                {formatRelative(n.createdAt)}
-              </p>
+          {loading ? (
+            <div className="p-4 text-center text-sm text-[var(--color-text-secondary)]">
+              Loading...
             </div>
-          ))}
+          ) : notifications.length === 0 ? (
+            <div className="p-4 text-center text-sm text-[var(--color-text-secondary)]">
+              No notifications yet.
+            </div>
+          ) : (
+            notifications.map((n) => (
+              <button
+                key={n.id}
+                onClick={() => !n.read && markRead(n.id)}
+                className={`w-full text-left px-4 py-3 border-b border-[var(--color-border)] transition-colors ${!n.read ? 'bg-blue-50 hover:bg-blue-100' : 'hover:bg-gray-50'}`}
+              >
+                <div className="flex items-start gap-2">
+                  {!n.read && (
+                    <span className="mt-1.5 w-2 h-2 rounded-full bg-[var(--color-primary)] shrink-0" />
+                  )}
+                  <div>
+                    <p className="text-sm text-[var(--color-text)]">{n.message}</p>
+                    <p className="text-xs text-[var(--color-text-secondary)] mt-1">
+                      {formatRelative(n.createdAt)}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            ))
+          )}
         </div>
       </div>
     </>
