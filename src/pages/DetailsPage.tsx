@@ -5,7 +5,7 @@ import { HealthChart } from '../features/stats/HealthChart'
 const metrics = [
   { key: 'mood', label: 'Mood', color: '#10b981' },
   { key: 'energy', label: 'Energy', color: '#f59e0b' },
-  { key: 'alertness', label: 'Alertness', color: '#3b82f6' },
+  { key: 'stressLevel', label: 'Stress Level', color: '#3b82f6' },
 ]
 
 const ranges = [

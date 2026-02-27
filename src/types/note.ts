@@ -3,7 +3,7 @@ export type Severity = 'low' | 'medium' | 'high' | 'critical'
 
 export interface Scores {
   mood: number | null
-  alertness: number | null
+  stressLevel: number | null
   energy: number | null
 }
 
@@ -30,40 +30,34 @@ export interface BackendDiaryEntry {
   patientId: string
   rawText: string
   moodScore: number
+  stressLevel: number | null
+  energyLevel: number | null
   aiPatientFeedback: string
   createdAt: string
 }
 
 /**
  * Convert a flat backend diary entry into the frontend Note shape.
- * alertness and energy are derived client-side (TODO: backend doesn't provide these yet).
  */
 export function mapBackendEntry(entry: BackendDiaryEntry): Note {
   return {
     id: entry.id,
     createdAt: entry.createdAt,
     transcript: entry.rawText,
-    inputType: 'text', // backend doesn't distinguish; default to text
+    inputType: 'text',
     analysis: {
       category: 'info',
       severity: null,
       symptoms: [],
       scores: {
         mood: entry.moodScore,
-        // TODO: backend doesn't return these yet — derived client-side
-        alertness: deriveScore(entry.moodScore),
-        energy: deriveScore(entry.moodScore),
+        stressLevel: entry.stressLevel,
+        energy: entry.energyLevel,
       },
       summary: entry.aiPatientFeedback,
       title: generateTitle(entry.rawText),
     },
   }
-}
-
-/** Derive a plausible score from mood until backend provides real values */
-function deriveScore(mood: number): number {
-  const jitter = Math.round((Math.random() - 0.5) * 2)
-  return Math.max(1, Math.min(10, mood + jitter))
 }
 
 function generateTitle(text: string): string {

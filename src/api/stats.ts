@@ -27,7 +27,7 @@ export async function getStatsOverview(): Promise<StatsOverview> {
     totalNotes: total,
     avgScores: {
       mood: avg(scores.map((s) => s.mood)),
-      alertness: avg(scores.map((s) => s.alertness)),
+      stressLevel: avg(scores.map((s) => s.stressLevel)),
       energy: avg(scores.map((s) => s.energy)),
     },
     categoryDistribution,

@@ -27,7 +27,7 @@ export function NoteDetailPopup({ note, onClose }: Props) {
 
   const scores = [
     { label: 'Mood', value: analysis.scores.mood, color: 'var(--color-success)' },
-    { label: 'Alertness', value: analysis.scores.alertness, color: 'var(--color-info)' },
+    { label: 'Stress Level', value: analysis.scores.stressLevel, color: 'var(--color-info)' },
     { label: 'Energy', value: analysis.scores.energy, color: 'var(--color-warning)' },
   ]
 
