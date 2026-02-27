@@ -25,7 +25,7 @@ export const useNotesStore = create<NotesState>((set) => ({
       const { items, total } = await notesApi.getNotes(page, 20, category)
       set({ notes: items, total, loading: false })
     } catch (e) {
-      set({ error: (e as Error).message, loading: false })
+      set({ error: (e instanceof Error ? e.message : 'Something went wrong'), loading: false })
     }
   },
 
@@ -40,7 +40,7 @@ export const useNotesStore = create<NotesState>((set) => ({
       }))
       return note
     } catch (e) {
-      set({ error: (e as Error).message, creating: false })
+      set({ error: (e instanceof Error ? e.message : 'Something went wrong'), creating: false })
       return null
     }
   },

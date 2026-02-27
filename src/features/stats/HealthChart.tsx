@@ -40,7 +40,7 @@ export function HealthChart({ data, metric }: Props) {
         <YAxis domain={[0, 10]} tick={{ fontSize: 10 }} />
         <Tooltip
           contentStyle={{ fontSize: 12, borderRadius: 8 }}
-          labelFormatter={(d: string) => new Date(d).toLocaleDateString()}
+          labelFormatter={(d) => new Date(String(d)).toLocaleDateString()}
         />
         <Line
           type="monotone"

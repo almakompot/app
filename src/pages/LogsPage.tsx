@@ -5,7 +5,7 @@ import { NoteDetailPopup } from '../features/notes/NoteDetailPopup'
 import type { Note } from '../types/note'
 
 export function LogsPage() {
-  const { notes, loading, fetchNotes } = useNotesStore()
+  const { notes, loading, error, fetchNotes } = useNotesStore()
   const [selectedNote, setSelectedNote] = useState<Note | null>(null)
 
   useEffect(() => {
@@ -18,6 +18,12 @@ export function LogsPage() {
       <p className="text-sm text-[var(--color-text-secondary)]">
         Your past health notes and AI analysis results.
       </p>
+
+      {error && (
+        <div className="rounded-lg bg-red-50 p-3 text-sm text-[var(--color-danger)]">
+          {error}
+        </div>
+      )}
 
       {loading ? (
         <div className="py-8 text-center">

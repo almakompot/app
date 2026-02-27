@@ -23,7 +23,7 @@ export const useStatsStore = create<StatsState>((set) => ({
       const overview = await statsApi.getStatsOverview()
       set({ overview, loading: false })
     } catch (e) {
-      set({ error: (e as Error).message, loading: false })
+      set({ error: (e instanceof Error ? e.message : 'Something went wrong'), loading: false })
     }
   },
 
@@ -33,7 +33,7 @@ export const useStatsStore = create<StatsState>((set) => ({
       const timeline = await statsApi.getTimeline(metric, from, to)
       set({ timeline, loading: false })
     } catch (e) {
-      set({ error: (e as Error).message, loading: false })
+      set({ error: (e instanceof Error ? e.message : 'Something went wrong'), loading: false })
     }
   },
 }))

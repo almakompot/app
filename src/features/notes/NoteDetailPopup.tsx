@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import type { Note, Category } from '../../types/note'
 import { formatDate, formatTime } from '../../utils/formatDate'
 
@@ -16,6 +17,14 @@ export function NoteDetailPopup({ note, onClose }: Props) {
   const cat = categoryStyles[note.analysis.category]
   const { analysis } = note
 
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => document.removeEventListener('keydown', handleKey)
+  }, [onClose])
+
   const scores = [
     { label: 'Stress', value: analysis.scores.stress, color: 'var(--color-danger)' },
     { label: 'Mood', value: analysis.scores.mood, color: 'var(--color-success)' },
@@ -26,7 +35,7 @@ export function NoteDetailPopup({ note, onClose }: Props) {
   return (
     <>
       <div className="fixed inset-0 z-40 bg-black/40" onClick={onClose} />
-      <div className="fixed inset-x-0 bottom-0 z-50 h-[80vh] bg-[var(--color-surface)] rounded-t-2xl shadow-xl flex flex-col overflow-hidden">
+      <div role="dialog" aria-modal="true" className="fixed inset-x-0 bottom-0 z-50 h-[80vh] max-w-lg mx-auto bg-[var(--color-surface)] rounded-t-2xl shadow-xl flex flex-col overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)]">
           <h2 className="text-base font-semibold truncate pr-4">

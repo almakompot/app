@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, useEffect } from 'react'
 
 interface AudioRecorderState {
   isRecording: boolean
@@ -27,6 +27,7 @@ export function useAudioRecorder(): AudioRecorderState {
       setAudioBlob(null)
       setDuration(0)
       chunks.current = []
+      if (timerRef.current) clearInterval(timerRef.current)
 
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
       const recorder = new MediaRecorder(stream, {
@@ -69,6 +70,15 @@ export function useAudioRecorder(): AudioRecorderState {
   const clearRecording = useCallback(() => {
     setAudioBlob(null)
     setDuration(0)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current)
+      if (mediaRecorder.current && mediaRecorder.current.state === 'recording') {
+        mediaRecorder.current.stop()
+      }
+    }
   }, [])
 
   return {

@@ -8,7 +8,7 @@ const trendEmoji: Record<string, string> = {
 }
 
 export function StatsOverview() {
-  const { overview, fetchOverview } = useStatsStore()
+  const { overview, error, fetchOverview } = useStatsStore()
 
   useEffect(() => {
     fetchOverview()
@@ -33,6 +33,11 @@ export function StatsOverview() {
       <h3 className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">
         Statistics Overview
       </h3>
+      {error && (
+        <div className="rounded-lg bg-red-50 p-3 text-sm text-[var(--color-danger)] mb-3">
+          {error}
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-3">
         {cards.map((card) => (
           <div key={card.label} className="bg-[var(--color-surface)] rounded-lg p-3 shadow-sm">

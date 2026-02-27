@@ -1,11 +1,13 @@
 const BASE_URL = import.meta.env.VITE_API_URL || '/api'
 
 export class ApiError extends Error {
-  constructor(
-    public status: number,
-    public body: string,
-  ) {
+  status: number
+  body: string
+
+  constructor(status: number, body: string) {
     super(`API error ${status}: ${body}`)
+    this.status = status
+    this.body = body
   }
 }
 

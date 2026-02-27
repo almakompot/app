@@ -18,7 +18,7 @@ const ranges = [
 export function DetailsPage() {
   const [selectedMetric, setSelectedMetric] = useState('mood')
   const [selectedRange, setSelectedRange] = useState('30')
-  const { overview, timeline, fetchOverview, fetchTimeline } = useStatsStore()
+  const { overview, timeline, loading, error, fetchOverview, fetchTimeline } = useStatsStore()
 
   useEffect(() => {
     fetchOverview()
@@ -79,14 +79,24 @@ export function DetailsPage() {
         ))}
       </div>
 
+      {error && (
+        <div className="rounded-lg bg-red-50 p-3 text-sm text-[var(--color-danger)]">
+          {error}
+        </div>
+      )}
+
       {/* Chart */}
       <div className="bg-[var(--color-surface)] rounded-xl p-3 border border-[var(--color-border)]">
         <h3 className="text-sm font-medium mb-2 capitalize">{selectedMetric} over time</h3>
-        {timeline && timeline.points.length > 0 ? (
+        {loading ? (
+          <div className="h-48 flex items-center justify-center">
+            <p className="text-sm text-[var(--color-text-secondary)]">Loading chart...</p>
+          </div>
+        ) : timeline && timeline.points.length > 0 ? (
           <HealthChart data={timeline.points} metric={selectedMetric} />
         ) : (
           <div className="h-48 flex items-center justify-center">
-            <p className="text-sm text-[var(--color-text-secondary)]">Loading chart...</p>
+            <p className="text-sm text-[var(--color-text-secondary)]">No data available yet.</p>
           </div>
         )}
       </div>

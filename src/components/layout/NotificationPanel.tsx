@@ -13,13 +13,21 @@ export function NotificationPanel({ onClose }: Props) {
     fetchNotifications()
   }, [fetchNotifications])
 
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => document.removeEventListener('keydown', handleKey)
+  }, [onClose])
+
   return (
     <>
       <div
         className="fixed inset-0 z-40 bg-black/20"
         onClick={onClose}
       />
-      <div className="fixed top-0 right-0 z-50 w-full max-w-sm h-[60vh] bg-[var(--color-surface)] shadow-xl rounded-bl-2xl overflow-hidden flex flex-col animate-slide-down">
+      <div role="dialog" aria-modal="true" className="fixed top-0 right-0 z-50 w-full max-w-sm h-[60vh] bg-[var(--color-surface)] shadow-xl rounded-bl-2xl overflow-hidden flex flex-col animate-slide-down">
         <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)]">
           <h2 className="text-base font-semibold">Notifications</h2>
           <button
