@@ -2,7 +2,7 @@
 
 ## Backend Integration Gaps
 
-- [ ] **Alertness & Energy scores**: The backend only returns `moodScore` and `stressLevel`. The frontend currently derives `alertness` and `energy` values client-side with random jitter based on `moodScore`. These should be replaced with real values once the backend adds support for them.
+- [ ] **Alertness & Energy scores**: The backend only returns `moodScore`. The frontend currently derives `alertness` and `energy` values client-side with random jitter based on `moodScore`. These should be replaced with real values once the backend adds support for them.
 
 - [ ] **Mark notification as read**: The backend doesn't expose a mark-as-read endpoint for patient notifications. Currently handled client-side only (state update, no API call).
 

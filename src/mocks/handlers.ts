@@ -33,7 +33,6 @@ export const handlers = [
       patientId: 'patient_123',
       rawText: text,
       moodScore: randomScore(),
-      stressLevel: randomScore(),
       aiPatientFeedback: `Thank you for sharing. Based on your entry, here's some feedback: ${text.slice(0, 80)}...`,
       createdAt: new Date().toISOString(),
     }
@@ -66,7 +65,7 @@ export const handlers = [
         id: 'n3',
         message: 'Your mood trend is improving!',
         patientFriendlyExplanation:
-          'Based on your recent entries, your stress levels have decreased. Keep it up!',
+          'Based on your recent entries, your mood has been improving. Keep it up!',
         createdAt: new Date(Date.now() - 86400000).toISOString(),
         read: true,
       },

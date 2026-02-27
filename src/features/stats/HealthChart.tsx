@@ -10,7 +10,6 @@ import {
 import type { TimelinePoint } from '../../types/stats'
 
 const metricColors: Record<string, string> = {
-  stress: '#ef4444',
   mood: '#10b981',
   alertness: '#3b82f6',
   energy: '#f59e0b',

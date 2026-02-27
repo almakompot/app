@@ -66,7 +66,6 @@ export function DoctorPatientView() {
         day: 'numeric',
       }),
       Mood: l.moodScore,
-      Stress: l.stressLevel,
     }))
 
   const handleSubmitNote = async () => {
@@ -109,7 +108,7 @@ export function DoctorPatientView() {
       {chartData.length > 0 && (
         <div className="bg-white rounded-xl border border-gray-200 p-4">
           <h3 className="font-semibold text-gray-800 mb-3">
-            Mood & Stress Trend
+            Mood Trend
           </h3>
           <ResponsiveContainer width="100%" height={250}>
             <LineChart data={chartData}>
@@ -122,13 +121,6 @@ export function DoctorPatientView() {
                 type="monotone"
                 dataKey="Mood"
                 stroke="#10b981"
-                strokeWidth={2}
-                dot={{ r: 4 }}
-              />
-              <Line
-                type="monotone"
-                dataKey="Stress"
-                stroke="#ef4444"
                 strokeWidth={2}
                 dot={{ r: 4 }}
               />
@@ -154,9 +146,6 @@ export function DoctorPatientView() {
                 </th>
                 <th className="text-center px-4 py-2 font-medium text-gray-600">
                   Mood
-                </th>
-                <th className="text-center px-4 py-2 font-medium text-gray-600">
-                  Stress
                 </th>
                 <th className="text-left px-4 py-2 font-medium text-gray-600">
                   AI Feedback
@@ -188,19 +177,6 @@ export function DoctorPatientView() {
                       }`}
                     >
                       {log.moodScore}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-center">
-                    <span
-                      className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-sm font-medium ${
-                        log.stressLevel <= 3
-                          ? 'bg-green-100 text-green-700'
-                          : log.stressLevel <= 6
-                            ? 'bg-yellow-100 text-yellow-700'
-                            : 'bg-red-100 text-red-700'
-                      }`}
-                    >
-                      {log.stressLevel}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-gray-500 max-w-sm truncate">
