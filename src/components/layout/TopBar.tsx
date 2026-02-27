@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useNotificationStore } from '../../stores/useNotificationStore'
 import { NotificationPanel } from './NotificationPanel'
+import { UserSettingsPanel } from './UserSettingsPanel'
 
 export function TopBar() {
   const [showNotifications, setShowNotifications] = useState(false)
+  const [showSettings, setShowSettings] = useState(false)
   const { unreadCount, fetchNotifications } = useNotificationStore()
 
   useEffect(() => {
@@ -16,6 +18,7 @@ export function TopBar() {
         <button
           className="w-9 h-9 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center text-sm font-semibold"
           aria-label="User settings"
+          onClick={() => setShowSettings(!showSettings)}
         >
           U
         </button>
@@ -40,6 +43,10 @@ export function TopBar() {
           )}
         </button>
       </header>
+
+      {showSettings && (
+        <UserSettingsPanel onClose={() => setShowSettings(false)} />
+      )}
 
       {showNotifications && (
         <NotificationPanel onClose={() => setShowNotifications(false)} />
