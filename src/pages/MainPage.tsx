@@ -1,17 +1,56 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStatsStore } from '../stores/useStatsStore'
 import { useNotesStore } from '../stores/useNotesStore'
 import { NoteInput } from '../features/notes/NoteInput'
+import { MultiLineChart } from '../features/stats/MultiLineChart'
+import * as statsApi from '../api/stats'
+
+interface ChartPoint {
+  date: string
+  mood: number | null
+  stressLevel: number | null
+  energy: number | null
+}
 
 export function MainPage() {
-  const { overview, fetchOverview } = useStatsStore()
+  const { fetchOverview } = useStatsStore()
   const { notes, fetchNotes } = useNotesStore()
+  const [chartData, setChartData] = useState<ChartPoint[]>([])
   const navigate = useNavigate()
 
   useEffect(() => {
     fetchOverview()
     fetchNotes()
+
+    // Fetch all 3 timelines and merge into one dataset
+    const days = 30
+    const from = new Date(Date.now() - days * 86400000).toISOString().split('T')[0]
+    const to = new Date().toISOString().split('T')[0]
+
+    Promise.all([
+      statsApi.getTimeline('mood', from, to),
+      statsApi.getTimeline('stressLevel', from, to),
+      statsApi.getTimeline('energy', from, to),
+    ]).then(([moodTl, stressTl, energyTl]) => {
+      const dateMap = new Map<string, ChartPoint>()
+      for (const p of moodTl.points) {
+        const existing = dateMap.get(p.date) || { date: p.date, mood: null, stressLevel: null, energy: null }
+        existing.mood = p.value
+        dateMap.set(p.date, existing)
+      }
+      for (const p of stressTl.points) {
+        const existing = dateMap.get(p.date) || { date: p.date, mood: null, stressLevel: null, energy: null }
+        existing.stressLevel = p.value
+        dateMap.set(p.date, existing)
+      }
+      for (const p of energyTl.points) {
+        const existing = dateMap.get(p.date) || { date: p.date, mood: null, stressLevel: null, energy: null }
+        existing.energy = p.value
+        dateMap.set(p.date, existing)
+      }
+      setChartData(Array.from(dateMap.values()).sort((a, b) => a.date.localeCompare(b.date)))
+    })
   }, [fetchOverview, fetchNotes])
 
   const recentNotes = notes.slice(0, 3)
@@ -34,9 +73,9 @@ export function MainPage() {
         </div>
       </div>
 
-      {/* Trend Section */}
+      {/* Trend Chart */}
       <div className="bg-white rounded-2xl p-4">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-2">
           <h3 className="text-sm font-medium text-[var(--color-primary-light)]">Trend</h3>
           <button onClick={() => navigate('/details')} className="text-[var(--color-primary)]">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -45,10 +84,11 @@ export function MainPage() {
             </svg>
           </button>
         </div>
-        <div className="space-y-3">
-          <TrendBar label="Sleep" value={overview?.avgScores.mood} color="var(--color-danger)" bgColor="#eed9d9" />
-          <TrendBar label="Stress" value={overview?.avgScores.stressLevel} color="var(--color-warning)" bgColor="#eeead9" />
-        </div>
+        {chartData.length > 0 ? (
+          <MultiLineChart data={chartData} />
+        ) : (
+          <p className="text-xs text-[var(--color-primary-muted)] py-4 text-center">No trend data yet</p>
+        )}
       </div>
 
       {/* History Section */}
@@ -93,17 +133,3 @@ export function MainPage() {
   )
 }
 
-function TrendBar({ label, value, color, bgColor }: { label: string; value?: number | null; color: string; bgColor: string }) {
-  const pct = value ? Math.round((value / 10) * 100) : 30
-  return (
-    <div>
-      <p className="text-[11px] text-[var(--color-primary)] mb-1">{label}</p>
-      <div className="h-3 rounded-full overflow-hidden" style={{ backgroundColor: bgColor }}>
-        <div
-          className="h-full rounded-full transition-all"
-          style={{ width: `${pct}%`, backgroundColor: color }}
-        />
-      </div>
-    </div>
-  )
-}
