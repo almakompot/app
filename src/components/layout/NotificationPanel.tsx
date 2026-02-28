@@ -51,15 +51,15 @@ export function NotificationPanel({ onClose }: Props) {
             notifications.map((n) => (
               <button
                 key={n.id}
-                onClick={() => !n.read && markRead(n.id)}
-                className={`w-full text-left px-4 py-3 border-b border-[var(--color-border)] transition-colors ${!n.read ? 'bg-blue-50 hover:bg-blue-100' : 'hover:bg-gray-50'}`}
+                onClick={() => !n.isReadByPatient && markRead(n.id)}
+                className={`w-full text-left px-4 py-3 border-b border-[var(--color-border)] transition-colors ${!n.isReadByPatient ? 'bg-blue-50 hover:bg-blue-100' : 'hover:bg-gray-50'}`}
               >
                 <div className="flex items-start gap-2">
-                  {!n.read && (
+                  {!n.isReadByPatient && (
                     <span className="mt-1.5 w-2 h-2 rounded-full bg-[var(--color-primary)] shrink-0" />
                   )}
                   <div>
-                    <p className="text-sm text-[var(--color-text)]">{n.message}</p>
+                    <p className="text-sm text-[var(--color-text)]">{n.patientFriendlyExplanation}</p>
                     <p className="text-xs text-[var(--color-text-secondary)] mt-1">
                       {formatRelative(n.createdAt)}
                     </p>

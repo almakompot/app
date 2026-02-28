@@ -57,7 +57,7 @@ export function NoteInput() {
   return (
     <>
       {/* Teal input area at bottom of home page */}
-      <div className="bg-[var(--color-primary)] rounded-t-[40px] -mx-4 px-6 pt-6 pb-4 text-center">
+      <div className="px-6 pt-6 pb-6 text-center">
         <p className="text-white/80 text-lg mb-4">How are you today?</p>
 
         {mode === 'text' ? (
@@ -127,11 +127,11 @@ export function NoteInput() {
       {/* Voice recording overlay */}
       {showOverlay && (
         <div className="fixed inset-0 z-50 flex flex-col">
-          {/* Dimmed background */}
-          <div className="flex-1 bg-black/40" onClick={handleCloseOverlay} />
+          {/* Dimmed background — top ~40% */}
+          <div className="h-[35%] bg-black/40" onClick={handleCloseOverlay} />
 
-          {/* Teal recording panel */}
-          <div className="bg-[var(--color-primary)] rounded-t-[30px] px-6 pt-6 pb-8 text-white">
+          {/* Teal recording panel — bottom ~65% */}
+          <div className="flex-1 flex flex-col bg-[var(--color-primary)] rounded-t-[30px] px-6 pt-5 pb-8 text-white">
             {/* Close button */}
             <div className="flex justify-end mb-4">
               <button onClick={handleCloseOverlay} className="text-white/80">
@@ -142,25 +142,25 @@ export function NoteInput() {
               </button>
             </div>
 
-            <p className="text-white/70 text-lg text-center mb-2">How are you today?</p>
+            <p className="text-white/70 text-lg mb-2">How are you today?</p>
 
             {/* Transcript area */}
-            <div className="min-h-[60px] mb-6">
+            <div className="flex-1 mb-6">
               {isRecording && (
-                <div className="flex items-center gap-2 justify-center mb-2">
+                <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                   <span className="text-sm text-white/70">{formatDuration(duration)}</span>
                 </div>
               )}
               {audioBlob && !isRecording && (
-                <p className="text-xl font-medium text-center">
+                <p className="text-xl font-medium">
                   Recording ready ({formatDuration(duration)})
                 </p>
               )}
             </div>
 
-            {/* Controls */}
-            <div className="flex items-center justify-center gap-6">
+            {/* Controls — mic centered, + at right */}
+            <div className="flex items-end justify-center relative pb-2">
               {isRecording ? (
                 <button
                   onClick={stopRecording}
@@ -198,11 +198,10 @@ export function NoteInput() {
                 </button>
               )}
 
-              {/* Plus button */}
-              <div className="w-px h-12 bg-white/30" />
+              {/* Plus button — absolute right */}
               <button
                 onClick={() => { handleCloseOverlay(); setMode('text') }}
-                className="w-10 h-10 flex items-center justify-center"
+                className="absolute right-0 bottom-2 w-10 h-10 flex items-center justify-center"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="12" y1="5" x2="12" y2="19"/>

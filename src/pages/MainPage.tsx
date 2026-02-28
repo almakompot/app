@@ -56,7 +56,7 @@ export function MainPage() {
   const recentNotes = notes.slice(0, 3)
 
   return (
-    <div className="px-4 pb-4 space-y-4">
+    <div className="px-4 pb-0 space-y-4 flex flex-col min-h-full">
       {/* Greeting + Previous Suggestion side by side */}
       <div className="flex gap-4 items-start">
         <div className="flex-1 pt-2">
@@ -127,8 +127,10 @@ export function MainPage() {
         </div>
       </div>
 
-      {/* Voice/Text Input Area */}
-      <NoteInput />
+      {/* Voice/Text Input Area — hugs content, sticks to bottom */}
+      <div className="mt-auto -mx-4 rounded-t-[40px] bg-[var(--color-primary)]">
+        <NoteInput />
+      </div>
     </div>
   )
 }

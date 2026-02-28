@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { cn } from '../../utils/cn'
 
 const tabs = [
@@ -13,16 +13,6 @@ const tabs = [
     ),
   },
   {
-    to: '/logs',
-    label: 'Logs',
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10"/>
-        <polyline points="12 6 12 12 16 14"/>
-      </svg>
-    ),
-  },
-  {
     to: '/details',
     label: 'Charts',
     icon: (
@@ -30,6 +20,16 @@ const tabs = [
         <line x1="18" y1="20" x2="18" y2="10"/>
         <line x1="12" y1="20" x2="12" y2="4"/>
         <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+    ),
+  },
+  {
+    to: '/logs',
+    label: 'History',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
       </svg>
     ),
   },
@@ -47,9 +47,21 @@ const tabs = [
 ]
 
 export function BottomNav() {
+  const isHome = useLocation().pathname === '/'
+
   return (
-    <nav className="sticky bottom-0 z-30 px-6 pb-[env(safe-area-inset-bottom)] pb-2">
-      <div className="flex items-center justify-around bg-[var(--color-primary)] rounded-full py-2 px-2">
+    <nav
+      className={cn(
+        'sticky bottom-0 z-30 px-4 pb-[env(safe-area-inset-bottom)] pb-2 pt-2',
+        isHome ? 'bg-[var(--color-primary)] -mt-px' : 'bg-transparent',
+      )}
+    >
+      <div
+        className={cn(
+          'flex items-center justify-around rounded-full py-2 px-2',
+          isHome ? 'bg-white shadow-lg' : 'bg-[var(--color-primary)]',
+        )}
+      >
         {tabs.map((tab) => (
           <NavLink
             key={tab.to}
@@ -58,9 +70,13 @@ export function BottomNav() {
             className={({ isActive }) =>
               cn(
                 'flex flex-col items-center gap-0.5 py-1.5 px-4 text-[8px] transition-colors rounded-full',
-                isActive
-                  ? 'text-white'
-                  : 'text-white/60'
+                isHome
+                  ? isActive
+                    ? 'text-[var(--color-primary)]'
+                    : 'text-[var(--color-primary)] opacity-40'
+                  : isActive
+                    ? 'text-white'
+                    : 'text-white/60',
               )
             }
           >

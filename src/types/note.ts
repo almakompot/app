@@ -28,25 +28,36 @@ export interface Note {
 export interface BackendDiaryEntry {
   id: string
   patientId: string
+  audioFileUri: string | null
   rawText: string
-  moodScore: number
+  moodScore: number | null
   stressLevel: number | null
   energyLevel: number | null
+  category: string | null
   aiPatientFeedback: string
+  trendWarning: string | null
   createdAt: string
 }
 
 /**
  * Convert a flat backend diary entry into the frontend Note shape.
  */
+function mapCategory(cat: string | null): Category {
+  if (!cat) return 'info'
+  const lower = cat.toLowerCase()
+  if (lower === 'symptom' || lower === 'illness') return 'illness'
+  if (lower === 'injury') return 'injury'
+  return 'info'
+}
+
 export function mapBackendEntry(entry: BackendDiaryEntry): Note {
   return {
     id: entry.id,
     createdAt: entry.createdAt,
     transcript: entry.rawText,
-    inputType: 'text',
+    inputType: entry.audioFileUri ? 'voice' : 'text',
     analysis: {
-      category: 'info',
+      category: mapCategory(entry.category),
       severity: null,
       symptoms: [],
       scores: {

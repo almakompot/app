@@ -9,9 +9,12 @@ export interface UserSettings {
   notificationsEnabled: boolean
 }
 
+/** Backend returns ClinicalNote objects for patient notifications */
 export interface Notification {
   id: string
-  message: string
+  patientId: string
+  doctorId: string
+  patientFriendlyExplanation: string
+  isReadByPatient: boolean
   createdAt: string
-  read: boolean
 }

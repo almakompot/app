@@ -212,14 +212,14 @@ export function DoctorPatientView() {
                   <td className="px-4 py-3 text-center">
                     <span
                       className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-sm font-medium ${
-                        log.moodScore >= 7
+                        (log.moodScore ?? 0) >= 7
                           ? 'bg-green-100 text-green-700'
-                          : log.moodScore >= 4
+                          : (log.moodScore ?? 0) >= 4
                             ? 'bg-yellow-100 text-yellow-700'
                             : 'bg-red-100 text-red-700'
                       }`}
                     >
-                      {log.moodScore}
+                      {log.moodScore ?? '--'}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-center">
@@ -288,7 +288,7 @@ export function DoctorPatientView() {
                     {showSoap?.id === note.id ? 'Hide SOAP' : 'View SOAP'}
                   </button>
                 </div>
-                <p className="text-sm text-gray-700">{note.rawText}</p>
+                <p className="text-sm text-gray-700">{note.rawDictation}</p>
                 {showSoap?.id === note.id && <SoapDisplay note={note} />}
               </div>
             ))}

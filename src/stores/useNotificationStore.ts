@@ -33,7 +33,7 @@ export const useNotificationStore = create<NotificationState>((set) => ({
       await notificationsApi.markNotificationRead(id)
       set((state) => ({
         notifications: state.notifications.map((n) =>
-          n.id === id ? { ...n, read: true } : n,
+          n.id === id ? { ...n, isReadByPatient: true } : n,
         ),
         unreadCount: Math.max(0, state.unreadCount - 1),
       }))

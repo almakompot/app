@@ -3,19 +3,23 @@ import type { BackendDiaryEntry } from './note'
 export interface DoctorPatient {
   id: string
   name: string
-  lastActivity: string
+  age: number
+  primaryCondition: string
+  status: string
 }
 
 export interface DoctorNote {
   id: string
   patientId: string
   doctorId: string
-  rawText: string
+  doctorAudioUri: string | null
+  rawDictation: string
   soapSubjective: string
   soapObjective: string
   soapAssessment: string
   soapPlan: string
   patientFriendlyExplanation: string
+  isReadByPatient: boolean
   createdAt: string
 }
 

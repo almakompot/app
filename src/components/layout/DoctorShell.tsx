@@ -108,8 +108,8 @@ export function DoctorShell() {
                       <p className="text-sm font-medium truncate">
                         {patient.name}
                       </p>
-                      <p className="text-xs text-gray-400">
-                        {timeAgo(patient.lastActivity)}
+                      <p className="text-xs text-gray-400 truncate">
+                        {patient.primaryCondition}
                       </p>
                     </div>
                   </div>
@@ -166,13 +166,4 @@ export function DoctorShell() {
       </main>
     </div>
   )
-}
-
-function timeAgo(dateStr: string): string {
-  const diff = Date.now() - new Date(dateStr).getTime()
-  const hours = Math.floor(diff / 3600000)
-  if (hours < 1) return 'Just now'
-  if (hours < 24) return `${hours}h ago`
-  const days = Math.floor(hours / 24)
-  return `${days}d ago`
 }
