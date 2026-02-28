@@ -6,6 +6,7 @@ import { MainPage } from '../../pages/MainPage'
 import { DetailsPage } from '../../pages/DetailsPage'
 import { LogsPage } from '../../pages/LogsPage'
 import { ConsultationPage } from '../../pages/ConsultationPage'
+import { NoteInput } from '../../features/notes/NoteInput'
 
 const PAGES = ['/', '/details', '/logs', '/consultation'] as const
 
@@ -117,6 +118,11 @@ export function AppShell() {
           </div>
         ))}
       </div>
+      {currentIndex === 0 && (
+        <div className="flex justify-center -mb-2 -translate-y-3 z-40 relative">
+          <NoteInput />
+        </div>
+      )}
       <BottomNav />
     </div>
   )

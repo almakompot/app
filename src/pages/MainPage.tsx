@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStatsStore } from '../stores/useStatsStore'
 import { useNotesStore } from '../stores/useNotesStore'
-import { NoteInput } from '../features/notes/NoteInput'
+
 import { MultiLineChart } from '../features/stats/MultiLineChart'
 import * as statsApi from '../api/stats'
 
@@ -127,8 +127,6 @@ export function MainPage() {
           </div>
         </div>
 
-      {/* Floating add note button */}
-      <NoteInput />
     </div>
   )
 }

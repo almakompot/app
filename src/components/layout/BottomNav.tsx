@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { cn } from '../../utils/cn'
 
 const tabs = [
@@ -47,26 +47,8 @@ const tabs = [
 ]
 
 export function BottomNav() {
-  const location = useLocation()
-  const activeIndex = tabs.findIndex((t) => t.to === location.pathname)
-
   return (
-    <nav className="sticky bottom-0 z-30 px-4 pb-[env(safe-area-inset-bottom)] pb-2 pt-2 bg-transparent">
-      {/* Page indicator dots */}
-      <div className="flex justify-center gap-1.5 mb-2">
-        {tabs.map((tab, i) => (
-          <div
-            key={tab.to}
-            className={cn(
-              'rounded-full transition-all duration-300',
-              i === activeIndex
-                ? 'w-4 h-1.5 bg-[var(--color-primary)]'
-                : 'w-1.5 h-1.5 bg-[var(--color-primary)]/30',
-            )}
-          />
-        ))}
-      </div>
-
+    <nav className="sticky bottom-0 z-30 px-4 pb-4 pt-2 bg-transparent">
       <div className="flex items-center justify-around rounded-full py-2 px-2 bg-[var(--color-primary)]">
         {tabs.map((tab) => (
           <NavLink

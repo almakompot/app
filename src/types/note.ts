@@ -21,6 +21,7 @@ export interface Note {
   createdAt: string
   transcript: string
   inputType: 'voice' | 'text'
+  trendWarning: string | null
   analysis: AIAnalysis
 }
 
@@ -50,16 +51,41 @@ function mapCategory(cat: string | null): Category {
   return 'info'
 }
 
+function inferSeverity(entry: BackendDiaryEntry): Severity | null {
+  const category = mapCategory(entry.category)
+  if (category === 'info') return null
+
+  const mood = entry.moodScore
+  const stress = entry.stressLevel
+  if ((mood !== null && mood <= 3) || (stress !== null && stress >= 8)) return 'high'
+  if ((mood !== null && mood <= 5) || (stress !== null && stress >= 6)) return 'medium'
+  return 'low'
+}
+
+const SYMPTOM_KEYWORDS = [
+  'headache', 'migraine', 'nausea', 'dizziness', 'fatigue',
+  'fever', 'cough', 'sore throat', 'back pain', 'joint pain',
+  'insomnia', 'anxiety', 'shortness of breath', 'chest pain',
+  'stomach ache', 'cramps', 'rash', 'swelling', 'bruise',
+  'muscle pain', 'stiffness', 'chills', 'congestion',
+] as const
+
+function extractSymptoms(text: string): string[] {
+  const lower = text.toLowerCase()
+  return SYMPTOM_KEYWORDS.filter((kw) => lower.includes(kw))
+}
+
 export function mapBackendEntry(entry: BackendDiaryEntry): Note {
   return {
     id: entry.id,
     createdAt: entry.createdAt,
     transcript: entry.rawText,
     inputType: entry.audioFileUri ? 'voice' : 'text',
+    trendWarning: entry.trendWarning ?? null,
     analysis: {
       category: mapCategory(entry.category),
-      severity: null,
-      symptoms: [],
+      severity: inferSeverity(entry),
+      symptoms: extractSymptoms(entry.rawText),
       scores: {
         mood: entry.moodScore,
         stressLevel: entry.stressLevel,

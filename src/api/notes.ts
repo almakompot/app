@@ -46,5 +46,8 @@ export async function createNote(data: {
     `/Patient/${PATIENT_ID}/diary`,
     formData,
   )
+  if (entry.rawText?.toLowerCase().includes('speech recognition failed')) {
+    throw new Error('Speech recognition failed. Please try recording again, speaking clearly.')
+  }
   return mapBackendEntry(entry)
 }

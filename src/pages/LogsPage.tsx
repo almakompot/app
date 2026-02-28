@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { useNotesStore } from '../stores/useNotesStore'
 import { NoteCard } from '../features/notes/NoteCard'
 import { NoteDetailPopup } from '../features/notes/NoteDetailPopup'
+import { formatDayGroup, toDayKey } from '../utils/formatDate'
 import type { Note } from '../types/note'
 
 export function LogsPage() {
@@ -12,25 +13,29 @@ export function LogsPage() {
     fetchNotes()
   }, [fetchNotes])
 
+  const grouped = useMemo(() => {
+    const map = new Map<string, Note[]>()
+    for (const note of notes) {
+      const key = toDayKey(note.createdAt)
+      const list = map.get(key)
+      if (list) list.push(note)
+      else map.set(key, [note])
+    }
+    return Array.from(map.entries()).map(([key, items]) => ({
+      key,
+      label: formatDayGroup(items[0].createdAt),
+      notes: items,
+    }))
+  }, [notes])
+
   return (
     <div className="px-4 pb-4 space-y-4">
-      {/* Date filter */}
-      <div className="flex justify-center">
-        <div className="bg-[var(--color-primary)] text-white text-sm rounded-full px-4 py-1.5 flex items-center gap-1">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
-          </svg>
-          Date filter
-        </div>
-      </div>
-
       {error && (
         <div className="rounded-xl bg-red-50 p-3 text-sm text-[var(--color-danger)]">
           {error}
         </div>
       )}
 
-      {/* Note cards */}
       {notes.length === 0 && !loading ? (
         <div className="bg-white rounded-2xl p-6 text-center">
           <p className="text-sm text-[var(--color-primary-muted)]">
@@ -38,13 +43,22 @@ export function LogsPage() {
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
-          {notes.map((note) => (
-            <NoteCard
-              key={note.id}
-              note={note}
-              onClick={() => setSelectedNote(note)}
-            />
+        <div className="space-y-5">
+          {grouped.map((group) => (
+            <div key={group.key}>
+              <h2 className="text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-wider mb-2 px-1">
+                {group.label}
+              </h2>
+              <div className="space-y-3">
+                {group.notes.map((note) => (
+                  <NoteCard
+                    key={note.id}
+                    note={note}
+                    onClick={() => setSelectedNote(note)}
+                  />
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       )}

@@ -1,6 +1,7 @@
 /**
  * Converts a WebM/Opus audio blob to a 16-bit PCM WAV blob
  * so Azure Speech SDK can parse it without SPXERR_INVALID_HEADER.
+ * Uses the native sample rate to avoid resampling artifacts.
  */
 export async function convertBlobToWav(blob: Blob): Promise<Blob> {
   const audioCtx = new AudioContext()
@@ -8,8 +9,12 @@ export async function convertBlobToWav(blob: Blob): Promise<Blob> {
   const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer)
   await audioCtx.close()
 
-  const sampleRate = 16000
-  const offlineCtx = new OfflineAudioContext(1, audioBuffer.duration * sampleRate, sampleRate)
+  // Use native sample rate — Azure Speech SDK handles 44100/48000 fine
+  const sampleRate = audioBuffer.sampleRate
+  const numFrames = audioBuffer.length
+
+  // Mix down to mono
+  const offlineCtx = new OfflineAudioContext(1, numFrames, sampleRate)
   const source = offlineCtx.createBufferSource()
   source.buffer = audioBuffer
   source.connect(offlineCtx.destination)
