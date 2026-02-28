@@ -110,7 +110,7 @@ export function AppShell() {
         {PAGE_COMPONENTS.map((Page, i) => (
           <div
             key={PAGES[i]}
-            className="overflow-y-auto"
+            className="overflow-y-auto hide-scrollbar"
             style={{ width: `${pageWidthPct}%` }}
           >
             <Page />

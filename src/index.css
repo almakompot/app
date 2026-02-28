@@ -18,6 +18,15 @@
   --color-border: #e2e8f0;
 }
 
+/* Hide scrollbars on swipeable page panels */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   margin: 0;
   background-color: var(--color-bg);
