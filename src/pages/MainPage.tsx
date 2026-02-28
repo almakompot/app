@@ -128,7 +128,7 @@ export function MainPage() {
       </div>
 
       {/* Voice/Text Input Area — hugs content, sticks to bottom */}
-      <div className="mt-auto -mx-4 rounded-t-[40px] bg-[var(--color-primary)]">
+      <div className="mt-auto -mx-4 rounded-t-[40px] bg-[var(--color-primary)] pb-40 -mb-40">
         <NoteInput />
       </div>
     </div>
