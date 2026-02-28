@@ -1,21 +1,6 @@
-import { useNavigate } from 'react-router-dom'
-
 export function ConsultationPage() {
-  const navigate = useNavigate()
-
   return (
     <div className="px-4 pb-4 space-y-4">
-      {/* Header */}
-      <div className="flex items-center gap-3 pt-2">
-        <button onClick={() => navigate(-1)} className="text-[var(--color-text)]">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="15 18 9 12 15 6"/>
-          </svg>
-        </button>
-        <h2 className="flex-1 text-center text-lg font-semibold text-[var(--color-primary)]">Consultation</h2>
-        <div className="w-6" />
-      </div>
-
       <p className="text-sm text-center text-[var(--color-text-secondary)]">
         Connect with a healthcare professional for advice.
       </p>

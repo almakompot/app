@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useNotesStore } from '../stores/useNotesStore'
 import { NoteCard } from '../features/notes/NoteCard'
 import { NoteDetailPopup } from '../features/notes/NoteDetailPopup'
@@ -8,7 +7,6 @@ import type { Note } from '../types/note'
 export function LogsPage() {
   const { notes, loading, error, fetchNotes } = useNotesStore()
   const [selectedNote, setSelectedNote] = useState<Note | null>(null)
-  const navigate = useNavigate()
 
   useEffect(() => {
     fetchNotes()
@@ -16,17 +14,6 @@ export function LogsPage() {
 
   return (
     <div className="px-4 pb-4 space-y-4">
-      {/* Header */}
-      <div className="flex items-center gap-3 pt-2">
-        <button onClick={() => navigate(-1)} className="text-[var(--color-text)]">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="15 18 9 12 15 6"/>
-          </svg>
-        </button>
-        <h2 className="flex-1 text-center text-lg font-semibold text-[var(--color-primary)]">History</h2>
-        <div className="w-6" />
-      </div>
-
       {/* Date filter */}
       <div className="flex justify-center">
         <div className="bg-[var(--color-primary)] text-white text-sm rounded-full px-4 py-1.5 flex items-center gap-1">

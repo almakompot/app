@@ -3,7 +3,11 @@ import { useNotificationStore } from '../../stores/useNotificationStore'
 import { NotificationPanel } from './NotificationPanel'
 import { UserSettingsPanel } from './UserSettingsPanel'
 
-export function TopBar() {
+interface TopBarProps {
+  title?: string
+}
+
+export function TopBar({ title }: TopBarProps) {
   const [showNotifications, setShowNotifications] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
   const { unreadCount, fetchNotifications } = useNotificationStore()
@@ -27,14 +31,10 @@ export function TopBar() {
           </svg>
         </button>
 
-        {/* Search bar */}
-        <div className="flex-1 bg-white rounded-full px-5 py-2 flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <span className="text-sm text-[var(--color-primary-muted)]">Search</span>
-        </div>
+        {/* Page title */}
+        <h1 className="flex-1 text-center text-lg font-semibold text-[var(--color-primary)]">
+          {title || 'Health Logger'}
+        </h1>
 
         {/* Bell icon */}
         <button
