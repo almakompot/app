@@ -29,7 +29,7 @@ export function DoctorPatientView() {
   const [mode, setMode] = useState<'text' | 'voice'>('voice')
   const {
     isRecording,
-    audioBlob,
+    transcript,
     duration,
     error: micError,
     startRecording,
@@ -84,12 +84,12 @@ export function DoctorPatientView() {
   const handleSubmitNote = async () => {
     if (!doctorId || !selectedPatientId) return
     if (mode === 'text' && !noteText.trim()) return
-    if (mode === 'voice' && !audioBlob) return
+    if (mode === 'voice' && !transcript) return
 
     const note = await submitNote({
       patientId: selectedPatientId,
       doctorId,
-      ...(mode === 'voice' ? { audio: audioBlob! } : { text: noteText }),
+      text: mode === 'voice' ? transcript! : noteText,
     })
     if (note) {
       setNoteText('')
@@ -354,11 +354,12 @@ export function DoctorPatientView() {
                     Stop
                   </button>
                 </>
-              ) : audioBlob ? (
+              ) : transcript ? (
                 <>
                   <p className="text-sm text-green-600 font-medium">
-                    Recording ready ({formatDuration(duration)})
+                    Transcription ready
                   </p>
+                  <p className="text-xs text-gray-600 mt-1">{transcript}</p>
                   <button
                     onClick={clearRecording}
                     className="text-xs text-gray-500 underline"
@@ -409,7 +410,7 @@ export function DoctorPatientView() {
               disabled={
                 submitting ||
                 (mode === 'text' && !noteText.trim()) ||
-                (mode === 'voice' && !audioBlob)
+                (mode === 'voice' && !transcript)
               }
               className="px-6 py-2 bg-[var(--color-primary)] text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
             >

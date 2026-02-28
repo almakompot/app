@@ -27,7 +27,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 export function DetailsPage() {
   const [selectedRange, setSelectedRange] = useState<Range>('30')
   const [activeMetric, setActiveMetric] = useState<'all' | 'mood' | 'stress' | 'energy'>('all')
-  const { overview, loading, fetchOverview } = useStatsStore()
+  const { loading, fetchOverview } = useStatsStore()
   const { notes, fetchNotes } = useNotesStore()
 
   useEffect(() => {
