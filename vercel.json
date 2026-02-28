@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://0p0d613h-7181.euw.devtunnels.ms/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://pulzo-backend.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/" }
   ]
 }
