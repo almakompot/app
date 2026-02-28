@@ -8,10 +8,12 @@ interface DoctorAuthState {
   logout: () => void
 }
 
+const authDisabled = import.meta.env.VITE_DOCTOR_AUTH_DISABLED === 'true'
+
 export const useDoctorAuthStore = create<DoctorAuthState>((set) => ({
-  isAuthenticated: false,
-  doctorId: null,
-  doctorName: null,
+  isAuthenticated: authDisabled,
+  doctorId: authDisabled ? 'doctor_999' : null,
+  doctorName: authDisabled ? 'Dr. Chuck Norris' : null,
 
   login: (username, password) => {
     if (username === 'Chuck Norris' && password === 'chucknorris') {

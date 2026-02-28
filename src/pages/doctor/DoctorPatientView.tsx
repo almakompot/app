@@ -11,6 +11,7 @@ import {
 } from 'recharts'
 import { useDoctorStore } from '../../stores/useDoctorStore'
 import { useDoctorAuthStore } from '../../stores/useDoctorAuthStore'
+import { useAudioRecorder } from '../../features/notes/useAudioRecorder'
 import type { BackendDiaryEntry } from '../../types/note'
 import type { DoctorNote } from '../../types/doctor'
 
@@ -25,6 +26,16 @@ export function DoctorPatientView() {
   const [range, setRange] = useState<Range>('30')
   const [noteText, setNoteText] = useState('')
   const [showSoap, setShowSoap] = useState<DoctorNote | null>(null)
+  const [mode, setMode] = useState<'text' | 'voice'>('voice')
+  const {
+    isRecording,
+    audioBlob,
+    duration,
+    error: micError,
+    startRecording,
+    stopRecording,
+    clearRecording,
+  } = useAudioRecorder()
 
   if (!selectedPatientId) {
     return (
@@ -66,19 +77,31 @@ export function DoctorPatientView() {
         day: 'numeric',
       }),
       Mood: l.moodScore,
+      Stress: l.stressLevel,
+      Energy: l.energyLevel,
     }))
 
   const handleSubmitNote = async () => {
-    if (!noteText.trim() || !doctorId || !selectedPatientId) return
+    if (!doctorId || !selectedPatientId) return
+    if (mode === 'text' && !noteText.trim()) return
+    if (mode === 'voice' && !audioBlob) return
+
     const note = await submitNote({
       patientId: selectedPatientId,
       doctorId,
-      text: noteText,
+      ...(mode === 'voice' ? { audio: audioBlob! } : { text: noteText }),
     })
     if (note) {
       setNoteText('')
+      clearRecording()
       setShowSoap(note)
     }
+  }
+
+  const formatDuration = (s: number) => {
+    const m = Math.floor(s / 60)
+    const sec = s % 60
+    return `${m}:${sec.toString().padStart(2, '0')}`
   }
 
   return (
@@ -108,7 +131,7 @@ export function DoctorPatientView() {
       {chartData.length > 0 && (
         <div className="bg-white rounded-xl border border-gray-200 p-4">
           <h3 className="font-semibold text-gray-800 mb-3">
-            Mood Trend
+            Health Trends
           </h3>
           <ResponsiveContainer width="100%" height={250}>
             <LineChart data={chartData}>
@@ -121,6 +144,20 @@ export function DoctorPatientView() {
                 type="monotone"
                 dataKey="Mood"
                 stroke="#10b981"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+              />
+              <Line
+                type="monotone"
+                dataKey="Stress"
+                stroke="#ef4444"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+              />
+              <Line
+                type="monotone"
+                dataKey="Energy"
+                stroke="#f59e0b"
                 strokeWidth={2}
                 dot={{ r: 4 }}
               />
@@ -146,6 +183,12 @@ export function DoctorPatientView() {
                 </th>
                 <th className="text-center px-4 py-2 font-medium text-gray-600">
                   Mood
+                </th>
+                <th className="text-center px-4 py-2 font-medium text-gray-600">
+                  Stress
+                </th>
+                <th className="text-center px-4 py-2 font-medium text-gray-600">
+                  Energy
                 </th>
                 <th className="text-left px-4 py-2 font-medium text-gray-600">
                   AI Feedback
@@ -177,6 +220,32 @@ export function DoctorPatientView() {
                       }`}
                     >
                       {log.moodScore}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    <span
+                      className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-sm font-medium ${
+                        (log.stressLevel ?? 0) <= 3
+                          ? 'bg-green-100 text-green-700'
+                          : (log.stressLevel ?? 0) <= 6
+                            ? 'bg-yellow-100 text-yellow-700'
+                            : 'bg-red-100 text-red-700'
+                      }`}
+                    >
+                      {log.stressLevel ?? '--'}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    <span
+                      className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-sm font-medium ${
+                        (log.energyLevel ?? 0) >= 7
+                          ? 'bg-green-100 text-green-700'
+                          : (log.energyLevel ?? 0) >= 4
+                            ? 'bg-yellow-100 text-yellow-700'
+                            : 'bg-red-100 text-red-700'
+                      }`}
+                    >
+                      {log.energyLevel ?? '--'}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-gray-500 max-w-sm truncate">
@@ -227,41 +296,142 @@ export function DoctorPatientView() {
         </div>
       )}
 
-      {/* Doctor dictation input */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4">
-        <h3 className="font-semibold text-gray-800 mb-3">
-          Add Clinical Note
-        </h3>
-        <textarea
-          value={noteText}
-          onChange={(e) => setNoteText(e.target.value)}
-          placeholder="Type your clinical notes or dictation..."
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
-          rows={4}
-        />
-        <div className="flex items-center justify-between mt-3">
-          <p className="text-xs text-gray-400">
-            AI will generate a SOAP note from your input
-          </p>
-          <button
-            onClick={handleSubmitNote}
-            disabled={!noteText.trim() || submitting}
-            className="px-6 py-2 bg-[var(--color-primary)] text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
-          >
-            {submitting ? 'Processing...' : 'Generate SOAP Note'}
-          </button>
-        </div>
-      </div>
+      {/* Doctor dictation input + SOAP output — side by side */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Left: Input */}
+        <div className="bg-white rounded-xl border border-gray-200 p-4">
+          <h3 className="font-semibold text-gray-800 mb-3">
+            Add Clinical Note
+          </h3>
 
-      {/* Show latest SOAP result */}
-      {lastNote && showSoap?.id === lastNote.id && (
-        <div className="bg-indigo-50 rounded-xl border border-indigo-200 p-4">
-          <h3 className="font-semibold text-indigo-900 mb-3">
+          {/* Voice / Text toggle */}
+          <div className="flex gap-1 mb-3 bg-gray-100 rounded-lg p-1">
+            <button
+              onClick={() => setMode('voice')}
+              className={`flex-1 py-1.5 text-sm rounded-md transition-colors ${
+                mode === 'voice'
+                  ? 'bg-white shadow-sm font-medium'
+                  : 'text-gray-500'
+              }`}
+            >
+              Voice
+            </button>
+            <button
+              onClick={() => setMode('text')}
+              className={`flex-1 py-1.5 text-sm rounded-md transition-colors ${
+                mode === 'text'
+                  ? 'bg-white shadow-sm font-medium'
+                  : 'text-gray-500'
+              }`}
+            >
+              Text
+            </button>
+          </div>
+
+          {mode === 'text' ? (
+            <textarea
+              value={noteText}
+              onChange={(e) => setNoteText(e.target.value)}
+              placeholder="Type your clinical notes or dictation..."
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
+              rows={4}
+            />
+          ) : (
+            <div className="rounded-lg border border-gray-300 p-4 text-center space-y-3">
+              {isRecording ? (
+                <>
+                  <div className="flex items-center justify-center gap-2">
+                    <span className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
+                    <span className="text-sm font-medium">Recording...</span>
+                    <span className="text-sm text-gray-500">
+                      {formatDuration(duration)}
+                    </span>
+                  </div>
+                  <button
+                    onClick={stopRecording}
+                    className="py-2 px-6 rounded-lg bg-red-500 text-white text-sm font-medium"
+                  >
+                    Stop
+                  </button>
+                </>
+              ) : audioBlob ? (
+                <>
+                  <p className="text-sm text-green-600 font-medium">
+                    Recording ready ({formatDuration(duration)})
+                  </p>
+                  <button
+                    onClick={clearRecording}
+                    className="text-xs text-gray-500 underline"
+                  >
+                    Discard and re-record
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={startRecording}
+                    className="w-14 h-14 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center mx-auto"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      <line x1="12" y1="19" x2="12" y2="23" />
+                      <line x1="8" y1="23" x2="16" y2="23" />
+                    </svg>
+                  </button>
+                  <p className="text-xs text-gray-500">
+                    Tap to start recording
+                  </p>
+                </>
+              )}
+              {micError && (
+                <p className="text-xs text-red-500">{micError}</p>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between mt-3">
+            <p className="text-xs text-gray-400">
+              AI will generate a SOAP note from your input
+            </p>
+            <button
+              onClick={handleSubmitNote}
+              disabled={
+                submitting ||
+                (mode === 'text' && !noteText.trim()) ||
+                (mode === 'voice' && !audioBlob)
+              }
+              className="px-6 py-2 bg-[var(--color-primary)] text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+            >
+              {submitting ? 'Processing...' : 'Generate SOAP Note'}
+            </button>
+          </div>
+        </div>
+
+        {/* Right: SOAP Output */}
+        <div className="bg-white rounded-xl border border-gray-200 p-4">
+          <h3 className="font-semibold text-gray-800 mb-3">
             Generated SOAP Note
           </h3>
-          <SoapDisplay note={lastNote} />
+          {lastNote ? (
+            <SoapDisplay note={lastNote} />
+          ) : (
+            <div className="flex items-center justify-center h-48 text-gray-400 text-sm">
+              <p>Submit a clinical note to generate a SOAP summary</p>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   )
 }
