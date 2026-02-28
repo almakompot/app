@@ -32,7 +32,10 @@ export function TopBar({ title }: TopBarProps) {
         </button>
 
         {/* Page title */}
-        <h1 className="flex-1 text-center text-lg font-semibold text-[var(--color-primary)]">
+        <h1
+          key={title}
+          className="flex-1 text-center text-lg font-semibold text-[var(--color-primary)] animate-fade-in"
+        >
           {title || 'Health Logger'}
         </h1>
 

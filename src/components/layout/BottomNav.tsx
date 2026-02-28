@@ -47,7 +47,9 @@ const tabs = [
 ]
 
 export function BottomNav() {
-  const isHome = useLocation().pathname === '/'
+  const location = useLocation()
+  const isHome = location.pathname === '/'
+  const activeIndex = tabs.findIndex((t) => t.to === location.pathname)
 
   return (
     <nav
@@ -56,6 +58,23 @@ export function BottomNav() {
         isHome ? 'bg-[var(--color-primary)] -mt-px' : 'bg-transparent',
       )}
     >
+      {/* Page indicator dots */}
+      <div className="flex justify-center gap-1.5 mb-2">
+        {tabs.map((tab, i) => (
+          <div
+            key={tab.to}
+            className={cn(
+              'rounded-full transition-all duration-300',
+              i === activeIndex
+                ? 'w-4 h-1.5 bg-[var(--color-primary)]'
+                : isHome
+                  ? 'w-1.5 h-1.5 bg-white/60'
+                  : 'w-1.5 h-1.5 bg-[var(--color-primary)]/30',
+            )}
+          />
+        ))}
+      </div>
+
       <div
         className={cn(
           'flex items-center justify-around rounded-full py-2 px-2',
@@ -69,13 +88,13 @@ export function BottomNav() {
             end={tab.to === '/'}
             className={({ isActive }) =>
               cn(
-                'flex flex-col items-center gap-0.5 py-1.5 px-4 text-[8px] transition-colors rounded-full',
+                'flex flex-col items-center gap-0.5 py-1.5 px-4 text-[8px] transition-all duration-200 rounded-full',
                 isHome
                   ? isActive
-                    ? 'text-[var(--color-primary)]'
+                    ? 'text-[var(--color-primary)] scale-110'
                     : 'text-[var(--color-primary)] opacity-40'
                   : isActive
-                    ? 'text-white'
+                    ? 'text-white scale-110'
                     : 'text-white/60',
               )
             }

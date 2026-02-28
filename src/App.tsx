@@ -6,10 +6,6 @@ import {
   useLocation,
 } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
-import { MainPage } from './pages/MainPage'
-import { DetailsPage } from './pages/DetailsPage'
-import { LogsPage } from './pages/LogsPage'
-import { ConsultationPage } from './pages/ConsultationPage'
 import { DoctorRoute } from './pages/doctor/DoctorRoute'
 
 export default function App() {
@@ -98,13 +94,11 @@ function DeviceGate() {
       )}
 
       <Routes>
-        {/* Patient routes */}
-        <Route element={<AppShell />}>
-          <Route path="/" element={<MainPage />} />
-          <Route path="/details" element={<DetailsPage />} />
-          <Route path="/logs" element={<LogsPage />} />
-          <Route path="/consultation" element={<ConsultationPage />} />
-        </Route>
+        {/* Patient routes — AppShell renders all pages in a swipeable container */}
+        <Route path="/" element={<AppShell />} />
+        <Route path="/details" element={<AppShell />} />
+        <Route path="/logs" element={<AppShell />} />
+        <Route path="/consultation" element={<AppShell />} />
 
         {/* Doctor routes */}
         <Route path="/doctor" element={<DoctorRoute />} />
