@@ -56,9 +56,7 @@ export function MainPage() {
   const recentNotes = notes.slice(0, 3)
 
   return (
-    <div className="flex flex-col h-full">
-      {/* Scrollable content */}
-      <div className="flex-1 overflow-y-auto hide-scrollbar px-4 space-y-4">
+    <div className="px-4 pb-4 space-y-4 relative">
         {/* Greeting + Previous Suggestion side by side */}
         <div className="flex gap-4 items-start">
           <div className="flex-1 pt-2">
@@ -128,12 +126,9 @@ export function MainPage() {
             )}
           </div>
         </div>
-      </div>
 
-      {/* Voice/Text Input Area — pinned at bottom */}
-      <div className="shrink-0 rounded-t-[40px] bg-[var(--color-primary)]">
-        <NoteInput />
-      </div>
+      {/* Floating add note button */}
+      <NoteInput />
     </div>
   )
 }

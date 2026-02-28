@@ -48,16 +48,10 @@ const tabs = [
 
 export function BottomNav() {
   const location = useLocation()
-  const isHome = location.pathname === '/'
   const activeIndex = tabs.findIndex((t) => t.to === location.pathname)
 
   return (
-    <nav
-      className={cn(
-        'sticky bottom-0 z-30 px-4 pb-[env(safe-area-inset-bottom)] pb-2 pt-2',
-        isHome ? 'bg-[var(--color-primary)] -mt-px' : 'bg-transparent',
-      )}
-    >
+    <nav className="sticky bottom-0 z-30 px-4 pb-[env(safe-area-inset-bottom)] pb-2 pt-2 bg-transparent">
       {/* Page indicator dots */}
       <div className="flex justify-center gap-1.5 mb-2">
         {tabs.map((tab, i) => (
@@ -67,20 +61,13 @@ export function BottomNav() {
               'rounded-full transition-all duration-300',
               i === activeIndex
                 ? 'w-4 h-1.5 bg-[var(--color-primary)]'
-                : isHome
-                  ? 'w-1.5 h-1.5 bg-white/60'
-                  : 'w-1.5 h-1.5 bg-[var(--color-primary)]/30',
+                : 'w-1.5 h-1.5 bg-[var(--color-primary)]/30',
             )}
           />
         ))}
       </div>
 
-      <div
-        className={cn(
-          'flex items-center justify-around rounded-full py-2 px-2',
-          isHome ? 'bg-white shadow-lg' : 'bg-[var(--color-primary)]',
-        )}
-      >
+      <div className="flex items-center justify-around rounded-full py-2 px-2 bg-[var(--color-primary)]">
         {tabs.map((tab) => (
           <NavLink
             key={tab.to}
@@ -89,13 +76,9 @@ export function BottomNav() {
             className={({ isActive }) =>
               cn(
                 'flex flex-col items-center gap-0.5 py-1.5 px-4 text-[8px] transition-all duration-200 rounded-full',
-                isHome
-                  ? isActive
-                    ? 'text-[var(--color-primary)] scale-110'
-                    : 'text-[var(--color-primary)] opacity-40'
-                  : isActive
-                    ? 'text-white scale-110'
-                    : 'text-white/60',
+                isActive
+                  ? 'text-white scale-110'
+                  : 'text-white/60',
               )
             }
           >
