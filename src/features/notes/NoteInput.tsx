@@ -95,14 +95,14 @@ export function NoteInput() {
             {/* Divider */}
             <div className="w-px h-12 bg-white/30" />
 
-            {/* Plus (switch to text) */}
+            {/* Pen (switch to text) */}
             <button
               onClick={() => setMode('text')}
               className="w-10 h-10 flex items-center justify-center"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"/>
-                <line x1="5" y1="12" x2="19" y2="12"/>
+                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                <path d="m15 5 4 4"/>
               </svg>
             </button>
           </div>
@@ -198,14 +198,14 @@ export function NoteInput() {
                 </button>
               )}
 
-              {/* Plus button — absolute right */}
+              {/* Pen button — absolute right */}
               <button
                 onClick={() => { handleCloseOverlay(); setMode('text') }}
                 className="absolute right-0 bottom-2 w-10 h-10 flex items-center justify-center"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"/>
-                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                  <path d="m15 5 4 4"/>
                 </svg>
               </button>
             </div>
