@@ -10,6 +10,7 @@ import { MainPage } from './pages/MainPage'
 import { DetailsPage } from './pages/DetailsPage'
 import { LogsPage } from './pages/LogsPage'
 import { ConsultationPage } from './pages/ConsultationPage'
+import { MapPage } from './pages/MapPage'
 import { DoctorRoute } from './pages/doctor/DoctorRoute'
 
 export default function App() {
@@ -100,6 +101,7 @@ function DeviceGate() {
       <Routes>
         {/* Patient routes */}
         <Route element={<AppShell />}>
+          <Route path="/map" element={<MapPage />} />
           <Route path="/" element={<MainPage />} />
           <Route path="/details" element={<DetailsPage />} />
           <Route path="/logs" element={<LogsPage />} />
